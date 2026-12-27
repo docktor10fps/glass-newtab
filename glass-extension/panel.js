@@ -1,11 +1,12 @@
 import { loadSettings, applyLook, applyWallpaper, siteIcon, h, icon, host } from './common.js';
+import { t as tr, setLang } from './i18n.js';
 
 const $ = id => document.getElementById(id);
 const { id: windowId } = await chrome.windows.getCurrent();
 let shown = [], duplicates = [];
 
 function row(tab, isLastPinned) {
-  const title = tab.title || host(tab.url) || 'Без назви';
+  const title = tab.title || host(tab.url) || tr('untitled');
   const go = h('button', { className: 'go', title, onclick: () => chrome.tabs.update(tab.id, { active: true }) },
     siteIcon(tab.url || '', 32, tab.favIconUrl), h('span', { className: 'ellipsis', textContent: title }));
   if (tab.active) go.setAttribute('aria-current', 'true');
@@ -13,12 +14,12 @@ function row(tab, isLastPinned) {
   const muted = tab.mutedInfo?.muted;
   let sound = null;
   if (tab.audible || muted) {
-    sound = h('button', { className: 'icon-btn', title: muted ? 'Увімкнути звук' : 'Вимкнути звук',
+    sound = h('button', { className: 'icon-btn', title: tr(muted ? 'unmute' : 'mute'),
       onclick: () => chrome.tabs.update(tab.id, { muted: !muted }) }, icon(muted ? 'muted' : 'sound'));
     sound.setAttribute('aria-label', sound.title);
   }
-  const close = h('button', { className: 'icon-btn close', title: 'Закрити', onclick: () => chrome.tabs.remove(tab.id) }, icon('close'));
-  close.setAttribute('aria-label', `Закрити: ${title}`);
+  const close = h('button', { className: 'icon-btn close', title: tr('close'), onclick: () => chrome.tabs.remove(tab.id) }, icon('close'));
+  close.setAttribute('aria-label', `${tr('close')}: ${title}`);
 
   const li = h('li', {}, go, sound, close);
   li.classList.toggle('active', tab.active);
@@ -45,11 +46,11 @@ async function render() {
   const scroll = $('tabs').scrollTop;
   $('tabs').replaceChildren(...(shown.length
     ? shown.map((t, i) => row(t, i === lastPinned && i < shown.length - 1))
-    : [h('li', { className: 'empty', textContent: 'Такої вкладки немає.' })]));
+    : [h('li', { className: 'empty', textContent: tr('noTab') })]));
   $('tabs').scrollTop = scroll;
   duplicates = findDuplicates(tabs);
   $('dupes').hidden = !duplicates.length;
-  $('dupes').textContent = `Закрити дублікати (${duplicates.length})`;
+  $('dupes').textContent = `${tr('closeDupes')} (${duplicates.length})`;
 }
 
 let queued = false;
@@ -74,6 +75,7 @@ $('dupes').onclick = () => chrome.tabs.remove(duplicates);
 async function look() {
   const s = await loadSettings();
   applyLook(s);
+  if (setLang(s.lang)) render();
   await applyWallpaper(s.scene);
 }
 chrome.storage.onChanged.addListener(c => { if (c.settings || c.wallpaper) look(); });

@@ -48,6 +48,8 @@ fieldset { border: 0; padding: 0; margin: 0 0 14px; }
 legend { padding: 0; margin-bottom: 8px; }
 #scenes, #modes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
 .pick input { position: absolute; opacity: 0; }
+#langs { display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: 8px; }
+.check + fieldset { margin: 12px 0 0; }
 .pick label { position: relative; cursor: pointer; }
 .pick span { display: block; padding: 8px; border-radius: 10px; text-align: center; background: rgb(var(--tint) / .1); border: 1px solid transparent; }
 .pick input:checked + span { border-color: var(--accent); background: rgb(var(--tint) / .22); }

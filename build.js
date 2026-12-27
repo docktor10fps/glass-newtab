@@ -19,7 +19,7 @@ const manifests = {
       ...m,
       permissions: without(m.permissions, 'sidePanel', 'favicon'),
       background: { scripts: ['background.js'] },
-      sidebar_action: { default_title: 'Вкладки', default_panel: 'panel.html', default_icon: m.icons, open_at_install: false },
+      sidebar_action: { default_title: '__MSG_tabs__', default_panel: 'panel.html', default_icon: m.icons, open_at_install: false },
       browser_specific_settings: { gecko: { id: 'glass-newtab@glass.local', strict_min_version: '140.0', data_collection_permissions: { required: ['none'] } } },
     };
   },

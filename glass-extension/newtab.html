@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="uk">
+<html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
-<title>Нова вкладка</title>
+<title data-t="newTab"></title>
 <script src="look.js"></script>
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="newtab.css">
@@ -18,65 +18,73 @@
   </header>
   <form id="search" class="glass" role="search">
     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l4.5 4.5"/></svg>
-    <input id="query" type="text" placeholder="Пошук або адреса сайту" aria-label="Пошук або адреса сайту" autocomplete="off" spellcheck="false">
-    <kbd title="Натисни /, щоб перейти до пошуку">/</kbd>
+    <input id="query" type="text" data-t-placeholder="search" data-t-aria-label="search" autocomplete="off" spellcheck="false">
+    <kbd data-t-title="searchKey">/</kbd>
   </form>
-  <nav id="tiles" aria-label="Улюблені сайти"></nav>
+  <nav id="tiles" data-t-aria-label="favorites"></nav>
   <div id="cards">
     <section id="todos-card" class="glass card" aria-labelledby="todos-title">
-      <h2 id="todos-title">Справи</h2>
+      <h2 id="todos-title" data-t="todos"></h2>
       <ul id="todos"></ul>
       <form id="todo-form">
-        <input id="todo-input" type="text" maxlength="200" placeholder="Додати справу" aria-label="Нова справа" autocomplete="off">
-        <button class="icon-btn" aria-label="Додати справу" id="todo-add"></button>
+        <input id="todo-input" type="text" maxlength="200" data-t-placeholder="addTodo" data-t-aria-label="newTodo" autocomplete="off">
+        <button class="icon-btn" data-t-aria-label="addTodo" id="todo-add"></button>
       </form>
     </section>
     <section id="recent-card" class="glass card" aria-labelledby="recent-title">
-      <h2 id="recent-title">Нещодавно закриті</h2>
+      <h2 id="recent-title" data-t="recent"></h2>
       <ul id="recent"></ul>
     </section>
   </div>
 </main>
 
-<button id="open-settings" class="glass" popovertarget="settings">Вигляд</button>
+<button id="open-settings" class="glass" popovertarget="settings" data-t="look"></button>
 <div id="settings" class="glass" popover>
-  <h2>Вигляд</h2>
+  <h2 data-t="look"></h2>
   <fieldset>
-    <legend>Скло</legend>
+    <legend data-t="glass"></legend>
     <div id="modes" class="pick">
-      <label><input type="radio" name="mode" value="dark"><span>Темне</span></label>
-      <label><input type="radio" name="mode" value="light"><span>Світле</span></label>
+      <label><input type="radio" name="mode" value="dark"><span data-t="dark"></span></label>
+      <label><input type="radio" name="mode" value="light"><span data-t="light"></span></label>
     </div>
   </fieldset>
   <fieldset>
-    <legend>Тло</legend>
+    <legend data-t="background"></legend>
     <div id="scenes" class="pick">
-      <label><input type="radio" name="scene" value="dusk"><span>Сутінки</span></label>
-      <label><input type="radio" name="scene" value="sea"><span>Море</span></label>
-      <label><input type="radio" name="scene" value="forest"><span>Ліс</span></label>
-      <label><input type="radio" name="scene" value="graphite"><span>Графіт</span></label>
+      <label><input type="radio" name="scene" value="dusk"><span data-t="dusk"></span></label>
+      <label><input type="radio" name="scene" value="sea"><span data-t="sea"></span></label>
+      <label><input type="radio" name="scene" value="forest"><span data-t="forest"></span></label>
+      <label><input type="radio" name="scene" value="graphite"><span data-t="graphite"></span></label>
     </div>
-    <button type="button" class="btn" id="pick-photo">Вибрати своє фото</button>
+    <button type="button" class="btn" id="pick-photo" data-t="photo"></button>
     <input type="file" id="photo" accept="image/*" hidden>
-    <p id="photo-error" role="alert" hidden></p>
+    <p id="photo-error" role="alert" data-t="photoError" hidden></p>
   </fieldset>
-  <label class="range">Розмиття скла <input type="range" id="blur" min="0" max="50"></label>
-  <label class="range">Приглушення тла <input type="range" id="dim" min="0" max="80"></label>
-  <label class="check"><input type="checkbox" id="showTodos"> Показувати справи</label>
-  <label class="check"><input type="checkbox" id="showRecent"> Показувати нещодавно закриті</label>
+  <label class="range"><span data-t="blur"></span> <input type="range" id="blur" min="0" max="50"></label>
+  <label class="range"><span data-t="dim"></span> <input type="range" id="dim" min="0" max="80"></label>
+  <label class="check"><input type="checkbox" id="showTodos"> <span data-t="showTodos"></span></label>
+  <label class="check"><input type="checkbox" id="showRecent"> <span data-t="showRecent"></span></label>
+  <fieldset>
+    <legend data-t="language"></legend>
+    <div id="langs" class="pick">
+      <label><input type="radio" name="lang" value="auto"><span data-t="auto"></span></label>
+      <label><input type="radio" name="lang" value="en"><span lang="en">English</span></label>
+      <label><input type="radio" name="lang" value="uk"><span lang="uk">Українська</span></label>
+    </div>
+  </fieldset>
 </div>
 
 <dialog id="tile-dialog" class="glass" aria-labelledby="tile-title">
   <form id="tile-form" method="dialog">
     <h2 id="tile-title"></h2>
-    <label>Адреса <input id="tile-url" type="text" placeholder="example.com" required autocomplete="off" spellcheck="false"></label>
-    <label>Назва <input id="tile-name" type="text" maxlength="40" autocomplete="off"></label>
-    <p id="tile-error" role="alert" hidden>Це не схоже на адресу сайту. Спробуй так: example.com</p>
+    <label><span data-t="address"></span> <input id="tile-url" type="text" placeholder="example.com" required autocomplete="off" spellcheck="false"></label>
+    <label><span data-t="name"></span> <input id="tile-name" type="text" maxlength="40" autocomplete="off"></label>
+    <p id="tile-error" role="alert" data-t="urlError" hidden></p>
     <div class="actions">
-      <button type="button" class="btn" id="tile-delete">Видалити</button>
+      <button type="button" class="btn" id="tile-delete" data-t="remove"></button>
       <span></span>
-      <button type="button" class="btn" id="tile-cancel">Скасувати</button>
-      <button type="submit" class="btn primary">Зберегти</button>
+      <button type="button" class="btn" id="tile-cancel" data-t="cancel"></button>
+      <button type="submit" class="btn primary" data-t="save"></button>
     </div>
   </form>
 </dialog>

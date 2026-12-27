@@ -5,24 +5,27 @@ A glass-style new tab page and vertical tab list for Chrome, Edge, Vivaldi and F
 ![Dark glass](docs/dark.png)
 ![Light glass](docs/light.png)
 
+<img src="docs/tabs.png" alt="Vertical tab list" width="260">
+
 ## Which version do I need?
 
 Download the file for your browser. All versions are on the [Releases](https://github.com/docktor10fps/glass-newtab/releases) page.
 
 | Browser | Download | Tab list opens as | Tested |
 |---|---|---|---|
-| Chrome | [glass-chrome-1.2.0.zip](https://github.com/docktor10fps/glass-newtab/releases/download/v1.2.0/glass-chrome-1.2.0.zip) | side panel | yes, in Chrome 159 |
-| Edge | [glass-edge-1.2.0.zip](https://github.com/docktor10fps/glass-newtab/releases/download/v1.2.0/glass-edge-1.2.0.zip) | side panel | yes, in Edge 159 |
-| Vivaldi | [glass-vivaldi-1.2.0.zip](https://github.com/docktor10fps/glass-newtab/releases/download/v1.2.0/glass-vivaldi-1.2.0.zip) | popup | only in Chrome, not in Vivaldi itself yet |
-| Firefox 140+ | [glass-firefox-1.2.0.zip](https://github.com/docktor10fps/glass-newtab/releases/download/v1.2.0/glass-firefox-1.2.0.zip) | sidebar | shared code only, not in Firefox itself yet |
+| Chrome | [glass-chrome-1.3.0.zip](https://github.com/docktor10fps/glass-newtab/releases/download/v1.3.0/glass-chrome-1.3.0.zip) | side panel | yes, in Chrome 159 |
+| Edge | [glass-edge-1.3.0.zip](https://github.com/docktor10fps/glass-newtab/releases/download/v1.3.0/glass-edge-1.3.0.zip) | side panel | yes, in Edge 159 |
+| Vivaldi | [glass-vivaldi-1.3.0.zip](https://github.com/docktor10fps/glass-newtab/releases/download/v1.3.0/glass-vivaldi-1.3.0.zip) | popup | only in Chrome, not in Vivaldi itself yet |
+| Firefox 140+ | [glass-firefox-1.3.0.zip](https://github.com/docktor10fps/glass-newtab/releases/download/v1.3.0/glass-firefox-1.3.0.zip) | sidebar | shared code only, not in Firefox itself yet |
 
-The extension interface is currently in Ukrainian.
+The interface is available in English and Ukrainian. It follows your browser language, and you can change it under **Appearance → Language**.
 
 ## Features
 
 - Clock, search through your browser's default search engine, site tiles, a to-do list and recently closed tabs.
 - Tab list with search, muting and duplicate closing (`Alt+G`).
 - Dark or light glass, four backgrounds or your own photo, adjustable blur and dimming.
+- English and Ukrainian interface.
 
 ## Installation
 

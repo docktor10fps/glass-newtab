@@ -1,15 +1,17 @@
 import { DEFAULTS, loadSettings, applyLook, applyWallpaper, hasFavicons, siteIcon, h, icon, host } from './common.js';
+import { t as tr, lang, setLang, count } from './i18n.js';
 
 const $ = id => document.getElementById(id);
 const store = chrome.storage.local;
-let settings, tiles = [], todos = [], icons = {};
+let settings, clock, tiles = [], todos = [], icons = {};
 
 /* ---------- Годинник ---------- */
 function tick() {
+  clearTimeout(clock);
   const now = new Date();
-  $('clock').textContent = now.toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' });
-  $('date').textContent = now.toLocaleDateString('uk-UA', { weekday: 'long', day: 'numeric', month: 'long' });
-  setTimeout(tick, 60000 - (Date.now() % 60000) + 20);
+  $('clock').textContent = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  $('date').textContent = now.toLocaleDateString(lang, { weekday: 'long', day: 'numeric', month: 'long' });
+  clock = setTimeout(tick, 60000 - (Date.now() % 60000) + 20);
 }
 
 /* ---------- Пошук ---------- */
@@ -70,8 +72,8 @@ function renderTiles() {
   $('tiles').replaceChildren(...tiles.map((t, i) => {
     const face = h('span', { className: 'face glass' }, siteIcon(t.url, 64, icons[host(t.url)]));
     const link = h('a', { href: t.url, title: t.name, draggable: false }, face, h('span', { className: 'ellipsis', textContent: t.name }));
-    const edit = h('button', { className: 'edit', textContent: '…', title: 'Змінити', onclick: () => openTile(i) });
-    edit.setAttribute('aria-label', `Змінити ${t.name}`);
+    const edit = h('button', { className: 'edit', textContent: '…', title: tr('edit'), onclick: () => openTile(i) });
+    edit.setAttribute('aria-label', `${tr('edit')}: ${t.name}`);
     const el = h('div', { className: 'tile', draggable: true }, link, edit);
     el.ondragstart = () => { dragged = i; el.classList.add('drag'); };
     el.ondragend = () => { dragged = null; el.classList.remove('drag'); };
@@ -86,12 +88,12 @@ function renderTiles() {
     return el;
   }), h('div', { className: 'tile' },
     h('button', { className: 'tile-add', onclick: () => openTile(null) },
-      h('span', { className: 'face glass' }, icon('plus')), h('span', { textContent: 'Додати' }))));
+      h('span', { className: 'face glass' }, icon('plus')), h('span', { textContent: tr('add') }))));
 }
 
 function openTile(i) {
   editing = i;
-  $('tile-title').textContent = i === null ? 'Новий сайт' : 'Змінити сайт';
+  $('tile-title').textContent = tr(i === null ? 'newSite' : 'editSite');
   $('tile-url').value = i === null ? '' : tiles[i].url;
   $('tile-name').value = i === null ? '' : tiles[i].name;
   $('tile-delete').hidden = i === null;
@@ -115,7 +117,7 @@ function renderTodos() {
   const items = todos.map((t, i) => {
     const box = h('input', { type: 'checkbox', checked: t.done, onchange: () => { t.done = box.checked; saveTodos(); } });
     const del = h('button', { className: 'icon-btn', onclick: () => { todos.splice(i, 1); saveTodos(); } }, icon('close'));
-    del.setAttribute('aria-label', `Видалити: ${t.text}`);
+    del.setAttribute('aria-label', `${tr('remove')}: ${t.text}`);
     return h('li', { className: t.done ? 'done' : '' }, h('label', {}, box, h('span', { textContent: t.text })), del);
   });
   $('todos').replaceChildren(...items);
@@ -133,10 +135,6 @@ $('todo-form').addEventListener('submit', e => {
 $('todo-add').append(icon('plus'));
 
 /* ---------- Нещодавно закриті ---------- */
-function plural(n) {
-  const form = new Intl.PluralRules('uk').select(n);
-  return `${n} ${{ one: 'вкладка', few: 'вкладки' }[form] ?? 'вкладок'}`;
-}
 async function renderRecent() {
   const sessions = await chrome.sessions.getRecentlyClosed({ maxResults: 15 });
   const items = sessions
@@ -145,20 +143,21 @@ async function renderRecent() {
     .map(s => {
       const tab = s.tab ?? s.window.tabs[0];
       const id = s.tab?.sessionId ?? s.window.sessionId;
-      const label = s.tab ? (tab.title || host(tab.url)) : `Вікно: ${plural(s.window.tabs.length)}`;
+      const label = s.tab ? (tab.title || host(tab.url)) : `${tr('window')}: ${count(s.window.tabs.length, 'tab')}`;
       return h('li', {}, h('button', { title: label, onclick: () => chrome.sessions.restore(id) },
         siteIcon(tab?.url ?? '', 32, tab?.favIconUrl), h('span', { className: 'ellipsis', textContent: label })));
     });
-  $('recent').replaceChildren(...(items.length ? items : [h('li', { className: 'empty', textContent: 'Тут з’являться закриті вкладки.' })]));
+  $('recent').replaceChildren(...(items.length ? items : [h('li', { className: 'empty', textContent: tr('recentEmpty') })]));
 }
 chrome.sessions.onChanged.addListener(renderRecent);
 
 /* ---------- Вигляд ---------- */
 function applySettings() {
   applyLook(settings);
+  if (setLang(settings.lang)) { tick(); renderTiles(); renderTodos(); renderRecent(); }
   $('todos-card').hidden = !settings.showTodos;
   $('recent-card').hidden = !settings.showRecent;
-  for (const k of ['mode', 'scene']) for (const r of document.querySelectorAll(`[name=${k}]`)) r.checked = r.value === settings[k];
+  for (const k of ['mode', 'scene', 'lang']) for (const r of document.querySelectorAll(`[name=${k}]`)) r.checked = r.value === settings[k];
   for (const k of ['blur', 'dim']) $(k).value = settings[k];
   for (const k of ['showTodos', 'showRecent']) $(k).checked = settings[k];
 }
@@ -182,6 +181,7 @@ for (const r of document.querySelectorAll('[name=scene]')) r.onchange = () => {
   change({ scene: r.value, ...reset });
   applyWallpaper(r.value);
 };
+for (const r of document.querySelectorAll('[name=lang]')) r.onchange = () => change({ lang: r.value });
 for (const k of ['blur', 'dim']) {
   $(k).oninput = () => change({ [k]: +$(k).value }, false);
   $(k).onchange = () => change({ [k]: +$(k).value });
@@ -210,7 +210,6 @@ $('photo').onchange = async () => {
     change({ scene: 'photo', photoLight: light, dim: photoDim(settings.mode, light) });
     await applyWallpaper('photo');
   } catch {
-    $('photo-error').textContent = 'Не вдалося відкрити це фото. Спробуй JPG або PNG.';
     $('photo-error').hidden = false;
   }
 };

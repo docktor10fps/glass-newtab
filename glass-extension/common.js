@@ -1,5 +1,5 @@
 // Спільне для нової вкладки й бічної панелі: налаштування, тло, дрібні помічники.
-export const DEFAULTS = { mode: 'dark', scene: 'dusk', blur: 22, dim: 20, showTodos: true, showRecent: true };
+export const DEFAULTS = { lang: 'auto', mode: 'dark', scene: 'dusk', blur: 22, dim: 20, showTodos: true, showRecent: true };
 
 export async function loadSettings() {
   const { settings } = await chrome.storage.local.get('settings');
@@ -12,6 +12,7 @@ export function applyLook(s) {
   root.dataset.scene = s.scene;
   root.style.setProperty('--blur', s.blur + 'px');
   root.style.setProperty('--dim', s.dim / 100);
+  localStorage.setItem('lang', s.lang);
   localStorage.setItem('look', JSON.stringify({ mode: s.mode, scene: s.scene, blur: s.blur, dim: s.dim }));
 }
 
@@ -28,7 +29,7 @@ export const hasFavicons = chrome.runtime.getManifest().permissions.includes('fa
 export function siteIcon(url, size = 32, saved = '') {
   const letter = () => h('span', { className: 'letter', ariaHidden: 'true', textContent: (host(url)[0] ?? '•').toUpperCase() });
   let src = '';
-  if (hasFavicons) {
+  if (hasFavicons && url) {
     const u = new URL(chrome.runtime.getURL('/_favicon/'));
     u.searchParams.set('pageUrl', url);
     u.searchParams.set('size', size);

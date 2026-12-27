@@ -1,0 +1,8 @@
+{
+  "name": { "message": "Glass New Tab" },
+  "shortName": { "message": "Glass" },
+  "description": { "message": "Glass-style new tab page and vertical tab list, dark or light. Works locally." },
+  "openTabs": { "message": "Open the tab list" },
+  "toggleTabs": { "message": "Open or close the tab list" },
+  "tabs": { "message": "Tabs" }
+}
