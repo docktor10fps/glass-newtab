@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Скло: нова вкладка й бічна панель",
+  "short_name": "Скло",
+  "version": "1.2.0",
+  "description": "Скляна нова вкладка та вертикальний список вкладок, темні й світлі. Працює локально.",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "search",
+    "tabs",
+    "sessions",
+    "topSites",
+    "favicon",
+    "sidePanel"
+  ],
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "action": {
+    "default_title": "Відкрити список вкладок"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+G"
+      },
+      "description": "Відкрити або закрити список вкладок"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Вкладки</title>
+<script src="look.js"></script>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="panel.css">
+<script type="module" src="panel.js"></script>
+</head>
+<body>
+<div class="scene" aria-hidden="true"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+<div id="bar" class="glass">
+  <input id="filter" type="text" placeholder="Знайти вкладку" aria-label="Знайти вкладку" autocomplete="off" autofocus>
+  <button id="new" class="icon-btn" title="Нова вкладка" aria-label="Нова вкладка"></button>
+</div>
+<ul id="tabs" class="glass"></ul>
+<button id="dupes" class="btn glass" hidden></button>
+</body>
+</html>

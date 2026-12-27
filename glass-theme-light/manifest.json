@@ -1,0 +1,68 @@
+{
+  "manifest_version": 3,
+  "name": "Скло: світла тема",
+  "version": "1.0.0",
+  "description": "Світлі кольори рамки, вкладок і панелі інструментів до розширення «Скло».",
+  "theme": {
+    "images": {
+      "theme_frame": "images/frame.png"
+    },
+    "colors": {
+      "frame": [
+        190,
+        211,
+        223
+      ],
+      "frame_inactive": [
+        208,
+        221,
+        229
+      ],
+      "toolbar": [
+        232,
+        240,
+        245
+      ],
+      "tab_text": [
+        21,
+        34,
+        46
+      ],
+      "tab_background_text": [
+        40,
+        58,
+        73
+      ],
+      "bookmark_text": [
+        21,
+        34,
+        46
+      ],
+      "toolbar_button_icon": [
+        40,
+        58,
+        73
+      ],
+      "omnibox_background": [
+        255,
+        255,
+        255
+      ],
+      "omnibox_text": [
+        21,
+        34,
+        46
+      ],
+      "ntp_background": [
+        224,
+        234,
+        240
+      ],
+      "ntp_text": [
+        21,
+        34,
+        46
+      ]
+    }
+  }
+}

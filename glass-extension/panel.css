@@ -1,0 +1,18 @@
+body { height: 100vh; padding: 10px; display: flex; flex-direction: column; gap: 10px; }
+#bar { display: flex; align-items: center; gap: 4px; border-radius: 16px; padding: 5px 7px 5px 0; }
+#filter { flex: 1; min-width: 0; height: 34px; padding: 0 14px; border: 0; background: none; outline: 0; }
+#bar:focus-within { border-color: rgb(var(--tint) / .6); }
+#tabs { list-style: none; margin: 0; padding: 6px; border-radius: 18px; overflow-y: auto; scrollbar-width: thin; min-height: 0; }
+#tabs li { display: flex; align-items: center; border-radius: 12px; padding-right: 5px; }
+#tabs li:hover { background: rgb(var(--tint) / .1); }
+#tabs li.active { background: rgb(var(--tint) / .24); }
+.go { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 9px 6px 9px 10px; text-align: left; border-radius: 12px; }
+.go img { width: 16px; height: 16px; flex: none; }
+#tabs li.sleep .go { opacity: .7; }
+#tabs li.pinned-last { margin-bottom: 13px; position: relative; }
+#tabs li.pinned-last::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: -7px; border-bottom: 1px solid rgb(var(--tint) / .22); }
+.close { opacity: 0; }
+li:hover .close, li.active .close, .close:focus-visible { opacity: 1; }
+.empty { padding: 10px; color: var(--ink-2); }
+#dupes { flex: none; border-radius: 14px; }
+:root[data-popup] body { width: 340px; height: 560px; }

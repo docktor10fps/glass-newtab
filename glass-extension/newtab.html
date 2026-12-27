@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Нова вкладка</title>
+<script src="look.js"></script>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="newtab.css">
+<script type="module" src="newtab.js"></script>
+</head>
+<body>
+<div class="scene" aria-hidden="true"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+<main>
+  <header>
+    <time id="clock"></time>
+    <p id="date"></p>
+  </header>
+  <form id="search" class="glass" role="search">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l4.5 4.5"/></svg>
+    <input id="query" type="text" placeholder="Пошук або адреса сайту" aria-label="Пошук або адреса сайту" autocomplete="off" spellcheck="false">
+    <kbd title="Натисни /, щоб перейти до пошуку">/</kbd>
+  </form>
+  <nav id="tiles" aria-label="Улюблені сайти"></nav>
+  <div id="cards">
+    <section id="todos-card" class="glass card" aria-labelledby="todos-title">
+      <h2 id="todos-title">Справи</h2>
+      <ul id="todos"></ul>
+      <form id="todo-form">
+        <input id="todo-input" type="text" maxlength="200" placeholder="Додати справу" aria-label="Нова справа" autocomplete="off">
+        <button class="icon-btn" aria-label="Додати справу" id="todo-add"></button>
+      </form>
+    </section>
+    <section id="recent-card" class="glass card" aria-labelledby="recent-title">
+      <h2 id="recent-title">Нещодавно закриті</h2>
+      <ul id="recent"></ul>
+    </section>
+  </div>
+</main>
+
+<button id="open-settings" class="glass" popovertarget="settings">Вигляд</button>
+<div id="settings" class="glass" popover>
+  <h2>Вигляд</h2>
+  <fieldset>
+    <legend>Скло</legend>
+    <div id="modes" class="pick">
+      <label><input type="radio" name="mode" value="dark"><span>Темне</span></label>
+      <label><input type="radio" name="mode" value="light"><span>Світле</span></label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Тло</legend>
+    <div id="scenes" class="pick">
+      <label><input type="radio" name="scene" value="dusk"><span>Сутінки</span></label>
+      <label><input type="radio" name="scene" value="sea"><span>Море</span></label>
+      <label><input type="radio" name="scene" value="forest"><span>Ліс</span></label>
+      <label><input type="radio" name="scene" value="graphite"><span>Графіт</span></label>
+    </div>
+    <button type="button" class="btn" id="pick-photo">Вибрати своє фото</button>
+    <input type="file" id="photo" accept="image/*" hidden>
+    <p id="photo-error" role="alert" hidden></p>
+  </fieldset>
+  <label class="range">Розмиття скла <input type="range" id="blur" min="0" max="50"></label>
+  <label class="range">Приглушення тла <input type="range" id="dim" min="0" max="80"></label>
+  <label class="check"><input type="checkbox" id="showTodos"> Показувати справи</label>
+  <label class="check"><input type="checkbox" id="showRecent"> Показувати нещодавно закриті</label>
+</div>
+
+<dialog id="tile-dialog" class="glass" aria-labelledby="tile-title">
+  <form id="tile-form" method="dialog">
+    <h2 id="tile-title"></h2>
+    <label>Адреса <input id="tile-url" type="text" placeholder="example.com" required autocomplete="off" spellcheck="false"></label>
+    <label>Назва <input id="tile-name" type="text" maxlength="40" autocomplete="off"></label>
+    <p id="tile-error" role="alert" hidden>Це не схоже на адресу сайту. Спробуй так: example.com</p>
+    <div class="actions">
+      <button type="button" class="btn" id="tile-delete">Видалити</button>
+      <span></span>
+      <button type="button" class="btn" id="tile-cancel">Скасувати</button>
+      <button type="submit" class="btn primary">Зберегти</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

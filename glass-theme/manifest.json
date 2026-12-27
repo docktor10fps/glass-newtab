@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Скло: тема «Сутінки»",
+  "version": "1.0.0",
+  "description": "Кольори рамки, вкладок і панелі інструментів до розширення «Скло».",
+  "theme": {
+    "images": { "theme_frame": "images/frame.png" },
+    "colors": {
+      "frame": [22, 40, 61],
+      "frame_inactive": [30, 46, 63],
+      "toolbar": [64, 95, 118],
+      "tab_text": [255, 255, 255],
+      "tab_background_text": [214, 225, 233],
+      "bookmark_text": [255, 255, 255],
+      "toolbar_button_icon": [255, 255, 255],
+      "omnibox_background": [38, 62, 82],
+      "omnibox_text": [255, 255, 255],
+      "ntp_background": [30, 50, 70],
+      "ntp_text": [255, 255, 255]
+    }
+  }
+}
