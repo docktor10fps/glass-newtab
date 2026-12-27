@@ -1,63 +1,74 @@
-# Скло
+# Glass New Tab
 
-Скляна нова вкладка й вертикальний список вкладок для Chrome, Edge, Vivaldi і Firefox.
+A glass-style new tab page and vertical tab list for Chrome, Edge, Vivaldi and Firefox.
 
-![Темне скло](docs/dark.png)
-![Світле скло](docs/light.png)
+![Dark glass](docs/dark.png)
+![Light glass](docs/light.png)
 
-## Що вміє
+## Which version do I need?
 
-- Годинник, пошук через звичайну пошукову систему браузера, плитки сайтів, список справ, нещодавно закриті вкладки.
-- Список вкладок із пошуком, вимкненням звуку й закриттям дублікатів (`Alt+G`).
-- Темне або світле скло, чотири варіанти тла або власне фото, розмиття й приглушення.
+Download the file for your browser. All versions are on the [Releases](https://github.com/docktor10fps/glass-newtab/releases) page.
 
-## Як зібрати
+| Browser | Download | Tab list opens as | Tested |
+|---|---|---|---|
+| Chrome | [glass-chrome-1.2.0.zip](https://github.com/docktor10fps/glass-newtab/releases/download/v1.2.0/glass-chrome-1.2.0.zip) | side panel | yes, in Chrome 159 |
+| Edge | [glass-edge-1.2.0.zip](https://github.com/docktor10fps/glass-newtab/releases/download/v1.2.0/glass-edge-1.2.0.zip) | side panel | yes, in Edge 159 |
+| Vivaldi | [glass-vivaldi-1.2.0.zip](https://github.com/docktor10fps/glass-newtab/releases/download/v1.2.0/glass-vivaldi-1.2.0.zip) | popup | only in Chrome, not in Vivaldi itself yet |
+| Firefox 140+ | [glass-firefox-1.2.0.zip](https://github.com/docktor10fps/glass-newtab/releases/download/v1.2.0/glass-firefox-1.2.0.zip) | sidebar | shared code only, not in Firefox itself yet |
 
-Потрібен [Node.js](https://nodejs.org) 22.2 або новіший. Сторонніх пакетів немає.
+The extension interface is currently in Ukrainian.
+
+## Features
+
+- Clock, search through your browser's default search engine, site tiles, a to-do list and recently closed tabs.
+- Tab list with search, muting and duplicate closing (`Alt+G`).
+- Dark or light glass, four backgrounds or your own photo, adjustable blur and dimming.
+
+## Installation
+
+### Chrome, Edge and Vivaldi
+
+1. Download the zip for your browser and unzip it into a permanent folder. The browser loads the extension from there, so don't move or delete the folder later.
+2. Open the extensions page: `chrome://extensions`, `edge://extensions` or `vivaldi://extensions`.
+3. Turn on **Developer mode**.
+4. Click **Load unpacked** and select the unzipped folder that contains `manifest.json`.
+
+In Vivaldi, also allow extensions to control the new tab page in the tab settings.
+
+### Firefox
+
+1. Download the Firefox zip.
+2. Open `about:debugging#/runtime/this-firefox`.
+3. Click **Load Temporary Add-on** and select the zip.
+
+Firefox removes temporary add-ons when it restarts. A permanent install requires a package signed on [addons.mozilla.org](https://addons.mozilla.org/developers/).
+
+## Chrome frame themes
+
+`glass-theme` (dark) and `glass-theme-light` (light) recolor the Chrome window frame. Get them from this repository (**Code → Download ZIP**) and load them the same way as the extension. Only one theme can be active at a time.
+
+## Build from source
+
+Requires [Node.js](https://nodejs.org) 22.2 or newer. There are no third-party packages.
 
 ```
 node build.js
 ```
 
-У теці `dist` з'являться готові теки й архіви для кожного браузера.
+The `dist` folder will contain a ready-to-load folder and a zip for each browser.
 
-## Як установити
+- `glass-extension`: shared source code.
+- `build.js`: builds the version for each browser.
 
-**Chrome** (`chrome://extensions`) і **Edge** (`edge://extensions`): увімкни режим розробника, натисни «Завантажити розпаковане» і вибери `dist/chrome` або `dist/edge`.
+## Privacy
 
-**Vivaldi** (`vivaldi://extensions`): так само, тека `dist/vivaldi`. Потім у налаштуваннях вкладок дозволь розширенню керувати сторінкою нової вкладки. Список вкладок тут відкривається спливним вікном.
+To-dos, tiles, photos and settings are stored only in your browser. The extension has no server and collects no data. Search queries go to your default search engine.
 
-**Firefox 140+**: відкрий `about:debugging#/runtime/this-firefox`, натисни «Завантажити тимчасовий додаток» і вибери `dist/firefox/manifest.json`. Після перезапуску Firefox його прибере. Щоб установити назавжди, архів треба підписати на [addons.mozilla.org](https://addons.mozilla.org/developers/).
-
-Теку розширення після встановлення не переміщуй: браузер щоразу читає його звідти.
-
-## Стан перевірки
-
-| Браузер | Перевірено |
+| Permission | Why it is needed |
 |---|---|
-| Chrome 159 | так |
-| Edge 159 | так |
-| Vivaldi | збірку перевірено в Chrome, у самому Vivaldi ще ні |
-| Firefox | спільний код перевірено в Chrome, у самому Firefox ще ні |
-
-## Теми для рамки Chrome
-
-`glass-theme` (темна) і `glass-theme-light` (світла) встановлюються як розширення. Одночасно діє одна тема.
-
-## Приватність
-
-Справи, плитки, фото й налаштування зберігаються лише в браузері. Розширення нічого нікуди не надсилає; пошукові запити йдуть до твоєї пошукової системи.
-
-| Дозвіл | Навіщо |
-|---|---|
-| `tabs`, `sessions` | список відкритих і нещодавно закритих вкладок |
-| `topSites` | початковий набір плиток |
-| `favicon` | іконки сайтів (Chromium) |
-| `search` | пошук через систему за замовчуванням |
-| `storage`, `unlimitedStorage` | налаштування та фото тла |
-| `sidePanel` | бічна панель (Chrome, Edge) |
-
-## Структура
-
-- `glass-extension` — спільний код.
-- `build.js` — збирає версії для браузерів.
+| `tabs`, `sessions` | list open and recently closed tabs |
+| `topSites` | initial set of tiles |
+| `favicon` | site icons (Chrome, Edge, Vivaldi) |
+| `search` | search with the default search engine |
+| `storage`, `unlimitedStorage` | settings and the background photo |
+| `sidePanel` | side panel (Chrome, Edge) |
